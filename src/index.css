@@ -584,6 +584,11 @@ textarea,
   display: none;
 }
 
+.monster-manager-card {
+  max-height: 42rem;
+  overflow: auto;
+}
+
 /* =========================================================
    FILTRO LIVELLO INCANTESIMI
    ========================================================= */
@@ -668,8 +673,9 @@ textarea,
 }
 
 .initiative-player-active {
-  border: 2px solid #ffc107;
+  border: 2px solid #000000;
   box-shadow: 0 0 8px rgba(255, 193, 7, 0.45);
+  background-color: #5ac92fbe;
 }
 
 .initiative-player-active:hover {
@@ -688,15 +694,7 @@ textarea,
   color: #212529;
 }
 
-/*.initiative-player-active .card-header {
-  background-color: #fff3cd;
-}*/
 
-.initiative-player-card .btn-danger {
-  margin-left: auto !important;
-  padding: 0.2rem 0.55rem;
-  font-size: 0.8rem;
-}
 
 .initiative-pannel .col-6>p {
   padding: 0.75rem;

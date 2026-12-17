@@ -324,15 +324,13 @@ export default function MonsterManager() {
 
             </form>
 
-            <div className=" row mt-3 justify-content-between g-3">
+            <div className=" row mt-3 g-3">
 
                 {monsters.map((monster) => (
                     <div
                         className="col-12 col-md-6  monster-col"
                         key={monster.instanceId}
                     >
-
-
                         <MonsterCard
                             monster={monster}
                             changeTempLife={changeTempLife}

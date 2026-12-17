@@ -8,7 +8,7 @@ export default function InitiativeCards({ name, player, editedPlayers, handlePla
 
 
     return (
-        <div className="row g-2 card-body align-items-end">
+        <div className="row g-2 card-body ">
 
             {!isMaster ?
                 (<>
@@ -32,12 +32,11 @@ export default function InitiativeCards({ name, player, editedPlayers, handlePla
 
 
 
-                        <div className="col-3 col-xl-2 text-center d-flex align-items-center justify-content-center">
-
+                        <div className="col-3 col-xl-2  d-flex flex-column align-items-center ">
+                            <label className="form-label mb-1 invisible">Nome</label>
                             <span className="fw-bold ">
                                 {name}
                             </span>
-
                         </div>
                         <div className="col-3 col-xl-2 d-flex flex-column align-items-center">
                             <InitiativeInput player={player} editedPlayers={editedPlayers} handlePlayerChange={handlePlayerChange} field={"initiative"} label={"Init"} />
@@ -53,12 +52,12 @@ export default function InitiativeCards({ name, player, editedPlayers, handlePla
 
 
 
-                        <div className="col-12 col-md-2 justify-content-start d-none d-lg-flex">
-                            <div className="d-flex">
-                                <div>
+                        <div className="col-12 col-md-2 d-none d-lg-flex align-items-end">
+                            <div className="d-flex align-items-center">
+                                <div className="me-2">
                                     <button
                                         type="button"
-                                        className="btn btn-success btn-sm me-2"
+                                        className="btn btn-success btn-sm"
                                         onClick={() => changePlayer(player)}
                                     >
                                         Salva
@@ -68,7 +67,7 @@ export default function InitiativeCards({ name, player, editedPlayers, handlePla
                                 <div>
                                     <button
                                         type="button"
-                                        className="btn btn-warning btn-sm"
+                                        className="btn btn-danger btn-sm"
                                         onClick={() => openRemoveModal(player)}
                                     >
                                         Rimuovi

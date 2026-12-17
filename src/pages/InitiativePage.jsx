@@ -372,7 +372,6 @@ export default function InitiativePage() {
 
                             <div className="d-none d-lg-block col-lg-6 col-xl-7 col-xxl-8">
                                 <MonsterManager />
-
                             </div>
                         )
                         }

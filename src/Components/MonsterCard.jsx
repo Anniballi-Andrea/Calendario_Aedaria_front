@@ -76,7 +76,7 @@ export default function MonsterCard({
 
     return (
 
-        <div className="card mb-3 ">
+        <div className="card mb-3 monster-manager-card">
 
             <div className="card-header">
 
@@ -114,12 +114,12 @@ export default function MonsterCard({
                         </div>
                     </div>
 
-                    <div className="col">
-                        <div className="fw-bold">
-                            Vel.
-                        </div>
+                    <div className="col-12 ">
+
                         <div>
-                            {monster.moviment}
+                            <span className="fw-bold">
+                                Vel:
+                            </span>{monster.moviment}
                         </div>
                     </div>
 
