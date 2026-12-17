@@ -12,8 +12,9 @@ export default function InitiativeCards({ name, player, editedPlayers, handlePla
 
             {!isMaster ?
                 (<>
-                    <div className="col-4 col-xl-4 text-center d-flex align-items-center justify-content-center">
+                    <div className="col-4 col-xl-4 d-flex flex-column align-items-center ">
 
+                        <label className="form-label mb-1 invisible">Nome</label>
                         <span className="fw-bold ">
                             {name}
                         </span>
@@ -32,7 +33,7 @@ export default function InitiativeCards({ name, player, editedPlayers, handlePla
 
 
 
-                        <div className="col-3 col-xl-2  d-flex flex-column align-items-center ">
+                        <div className="col-3 col-xl-2  ">
                             <label className="form-label mb-1 invisible">Nome</label>
                             <span className="fw-bold ">
                                 {name}

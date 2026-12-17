@@ -119,7 +119,7 @@ export default function MonsterCard({
                         <div>
                             <span className="fw-bold">
                                 Vel:
-                            </span>{monster.moviment}
+                            </span>{` ${monster.moviment}`}
                         </div>
                     </div>
 
