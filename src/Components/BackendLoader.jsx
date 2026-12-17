@@ -122,8 +122,6 @@ export default function BackendLoader({ children }) {
         );
 
         return () => {
-            // MODIFICA: annulliamo il prossimo controllo
-            // quando l'effect viene terminato.
             clearTimeout(timeoutId);
         };
 

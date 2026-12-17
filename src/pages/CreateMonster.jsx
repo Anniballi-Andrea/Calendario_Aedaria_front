@@ -227,8 +227,9 @@ export default function CreateMonster() {
                                                 onChange={(e) => setInitiative(e.target.value)}
                                             />
                                         </div>
-                                        <div className="w-50">
-                                            <div className="col-12 col-md-5 mt-3">
+
+                                        <div className="col-12 col-md-5 mt-3">
+                                            <div className="col-3">
                                                 <label className="form-label">Punti Ferita</label>
                                                 <input
                                                     type="number"
@@ -237,20 +238,20 @@ export default function CreateMonster() {
                                                     value={lifePoint}
                                                     onChange={(e) => setLifePoint(e.target.value)}
                                                     required
-                                                />
-                                            </div>
-
-                                            <div className="col-12 col-md-5 mt-3">
-                                                <label className="form-label">Movimento</label>
-                                                <input
-                                                    type="text"
-                                                    className="form-control"
-                                                    value={moviment}
-                                                    onChange={(e) => setMoviment(e.target.value)}
-                                                    required
-                                                />
-                                            </div>
+                                                /></div>
                                         </div>
+
+                                        <div className=" col-12  mt-3">
+                                            <label className="form-label">Movimento</label>
+                                            <input
+                                                type="text"
+                                                className="form-control"
+                                                value={moviment}
+                                                onChange={(e) => setMoviment(e.target.value)}
+                                                required
+                                            />
+                                        </div>
+
                                     </div>
                                 </div>
                             </div>
@@ -349,20 +350,19 @@ export default function CreateMonster() {
 
                                         <div className="col-12 mt-3">
                                             <label className="form-label">Tiri salvezza</label>
-                                            <input
-                                                type="text"
+                                            <textarea
+                                                rows={"2"}
                                                 className="form-control"
-                                                maxLength="100"
                                                 value={savingThrow}
-                                                onChange={(e) => setSavingThrow(e.target.value)}
-                                            />
+                                                onChange={(e) => setSavingThrow(e.target.value)} />
+
                                         </div>
 
                                         <div className="col-12 mt-3">
                                             <label className="form-label">Abilità</label>
                                             <textarea
                                                 className="form-control"
-                                                rows="1"
+                                                rows="2"
                                                 value={skills}
                                                 onChange={(e) => setSkills(e.target.value)}
                                             />
@@ -374,7 +374,7 @@ export default function CreateMonster() {
                                             <label className="form-label">Resistenze</label>
                                             <textarea
                                                 className="form-control"
-                                                rows="1"
+                                                rows="2"
                                                 value={resistence}
                                                 onChange={(e) => setResistence(e.target.value)}
                                             />
@@ -384,7 +384,7 @@ export default function CreateMonster() {
                                             <label className="form-label">Vulnerabilità</label>
                                             <textarea
                                                 className="form-control"
-                                                rows="1"
+                                                rows="2"
                                                 value={vulnerability}
                                                 onChange={(e) => setVulnerability(e.target.value)}
                                             />
@@ -394,7 +394,7 @@ export default function CreateMonster() {
                                             <label className="form-label">Immunità</label>
                                             <textarea
                                                 className="form-control"
-                                                rows="1"
+                                                rows="2"
                                                 value={immunity}
                                                 onChange={(e) => setImmunity(e.target.value)}
                                             />
@@ -405,7 +405,7 @@ export default function CreateMonster() {
                                             <label className="form-label">Attrezzatura</label>
                                             <textarea
                                                 className="form-control"
-                                                rows="1"
+                                                rows="2"
                                                 value={drops}
                                                 onChange={(e) => setDrops(e.target.value)}
                                             />
@@ -415,7 +415,7 @@ export default function CreateMonster() {
                                             <label className="form-label">Sensi</label>
                                             <textarea
                                                 className="form-control"
-                                                rows="1"
+                                                rows="2"
                                                 value={sense}
                                                 onChange={(e) => setSense(e.target.value)}
                                             />

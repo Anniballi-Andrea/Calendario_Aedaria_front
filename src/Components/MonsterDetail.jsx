@@ -168,15 +168,16 @@ export default function MonsterDetail({
                         </h5>
 
                         <div>
-                            {selectedMonster.size && (
-                                <span className="badge text-bg-primary">
-                                    {selectedMonster.size}
-                                </span>
-                            )}
+
 
                             {selectedMonster.type && (
-                                <span className="badge text-bg-secondary ms-2">
+                                <span className="badge text-bg-secondary ">
                                     {selectedMonster.type}
+                                </span>
+                            )}
+                            {selectedMonster.size && (
+                                <span className="badge text-bg-primary ms-2">
+                                    {selectedMonster.size}
                                 </span>
                             )}
                         </div>
@@ -198,144 +199,148 @@ export default function MonsterDetail({
 
                         <div className="row">
 
-                            <div className="col-12 col-md-6 col-xxl-3 mt-2">
-                                <strong>Classe Armatura:</strong>
-                                <div>{selectedMonster.armorClass}</div>
+                            <div className="col-12 col-md-6  mt-2">
+
+                                <div><strong>CA: </strong>{selectedMonster.armorClass}</div>
                             </div>
-
-                            <div className="col-12 col-md-6 col-xxl-3 mt-2">
-                                <strong>Punti Ferita:</strong>
-                                <div>{selectedMonster.lifePoint}</div>
-                            </div>
-
-                            <div className="col-12 col-md-6 col-xxl-3 mt-2">
-                                <strong>Movimento:</strong>
-                                <div>{selectedMonster.moviment}</div>
-                            </div>
-
-                            <div className="col-12 col-md-6 col-xxl-3 mt-2">
-                                <strong>Grado di Sfida:</strong>
-                                {selectedMonster.challengeRating === 0.5 ? (<div>1/2{` (Exp: ${selectedMonster.exp})`}</div>)
-                                    : selectedMonster.challengeRating === 0.25 ? (<div>1/4{` (Exp: ${selectedMonster.exp})`}</div>)
-                                        : selectedMonster.challengeRating === 0.12 ? (<div>1/8{` (Exp: ${selectedMonster.exp})`}</div>)
-                                            : (<div>{selectedMonster.challengeRating}{` (Exp: ${selectedMonster.exp})`} </div>)
-                                }
-
-                            </div>
-
-                        </div>
-
-                        <hr />
-
-                        <strong>Caratteristiche:</strong>
-
-                        <div className="row">
-
-                            <div className="col-6 col-md-4 mt-2">
-                                <strong>Forza:</strong>
-                                <div>{selectedMonster.strength}</div>
-                            </div>
-
-                            <div className="col-6 col-md-4 mt-2">
-                                <strong>Destrezza:</strong>
-                                <div>{selectedMonster.dexterity}</div>
-                            </div>
-
-                            <div className="col-6 col-md-4 mt-2">
-                                <strong>Costituzione:</strong>
-                                <div>{selectedMonster.constitution}</div>
-                            </div>
-
-                            <div className="col-6 col-md-4 mt-2">
-                                <strong>Intelligenza:</strong>
-                                <div>{selectedMonster.intelligence}</div>
-                            </div>
-
-                            <div className="col-6 col-md-4 mt-2">
-                                <strong>Saggezza:</strong>
-                                <div>{selectedMonster.wisdom}</div>
-                            </div>
-
-                            <div className="col-6 col-md-4 mt-2">
-                                <strong>Carisma:</strong>
-                                <div>{selectedMonster.charisma}</div>
-                            </div>
-
-                        </div>
-
-                        <hr />
-
-                        <div className="row">
 
                             {selectedMonster.initiative !== null &&
                                 selectedMonster.initiative !== undefined && (
                                     <div className="col-12 col-md-6 mt-2">
-                                        <strong>Iniziativa:</strong>
-                                        <div>{selectedMonster.initiative}</div>
+
+                                        <div><strong>Iniziativa: </strong>{selectedMonster.initiative}</div>
                                     </div>
                                 )}
 
+
+                            <div className="col-12 mt-2">
+
+                                <div><strong>PF: </strong>{selectedMonster.lifePoint}</div>
+                            </div>
+
+                            <div className="col-12 mt-2">
+
+                                <div><strong>Movimento: </strong>{selectedMonster.moviment}</div>
+                            </div>
+
+
+
+                        </div>
+
+                        <hr />
+
+
+
+                        <div className="row">
+
+                            <div className="col-6 col-md-4 mt-2">
+
+                                <div><strong>FOR: </strong>{selectedMonster.strength}</div>
+                            </div>
+
+                            <div className="col-6 col-md-4 mt-2">
+
+                                <div><strong>DES: </strong>{selectedMonster.dexterity}</div>
+                            </div>
+
+                            <div className="col-6 col-md-4 mt-2">
+
+                                <div><strong>COS: </strong>{selectedMonster.constitution}</div>
+                            </div>
+
+                            <div className="col-6 col-md-4 mt-2">
+
+                                <div><strong>INT: </strong>{selectedMonster.intelligence}</div>
+                            </div>
+
+                            <div className="col-6 col-md-4 mt-2">
+
+                                <div><strong>SAG: </strong>{selectedMonster.wisdom}</div>
+                            </div>
+
+                            <div className="col-6 col-md-4 mt-2">
+
+                                <div><strong>CAR: </strong>{selectedMonster.charisma}</div>
+                            </div>
+
+                        </div>
+
+                        <hr />
+
+                        <div className="row">
+
+
                             {selectedMonster.savingThrow && (
-                                <div className="col-12 col-md-6 mt-2">
-                                    <strong>Tiri salvezza:</strong>
-                                    <div>{selectedMonster.savingThrow}</div>
+                                <div className="col-12 mt-2">
+
+                                    <div><strong>Tiri salvezza: </strong>{selectedMonster.savingThrow}</div>
                                 </div>
                             )}
 
                             {selectedMonster.skills && (
-                                <div className="col-12 col-md-6 mt-2">
-                                    <strong>Abilità:</strong>
+                                <div className="col-12  mt-2">
+
                                     <div>
-                                        {selectedMonster.skills}
+                                        <strong>Abilità: </strong>{selectedMonster.skills}
                                     </div>
                                 </div>
                             )}
 
                             {selectedMonster.sense && (
-                                <div className="col-12 col-md-6 mt-2">
-                                    <strong>Sensi:</strong>
+                                <div className="col-12 mt-2">
+
                                     <div>
-                                        {selectedMonster.sense}
+                                        <strong>Sensi: </strong>{selectedMonster.sense}
                                     </div>
                                 </div>
 
                             )}
 
                             {selectedMonster.immunity && (
-                                <div className="col-12 col-md-6 mt-2">
-                                    <strong>Immunità:</strong>
+                                <div className="col-12 mt-2">
+
                                     <div>
-                                        {selectedMonster.immunity}
+                                        <strong>Immunità: </strong>{selectedMonster.immunity}
                                     </div>
                                 </div>
                             )}
 
                             {selectedMonster.resistence && (
-                                <div className="col-12 col-md-6 mt-2">
-                                    <strong>Resistenze:</strong>
+                                <div className="col-12 mt-2">
+
                                     <div>
-                                        {selectedMonster.resistence}
+                                        <strong>Resistenze: </strong>{selectedMonster.resistence}
                                     </div>
                                 </div>
                             )}
 
                             {selectedMonster.vulnerability && (
-                                <div className="col-12 col-md-6 mt-2">
-                                    <strong>Vulnerabilità:</strong>
+                                <div className="col-12 mt-2">
+
                                     <div>
-                                        {selectedMonster.vulnerability}
+                                        <strong>Vulnerabilità: </strong>{selectedMonster.vulnerability}
                                     </div>
                                 </div>
                             )}
 
                             {selectedMonster.drops && (
-                                <div className="col-12 col-md-6 mt-2">
-                                    <strong>Attrezzatura:</strong>
+                                <div className="col-12 mt-2">
+
                                     <div>
-                                        {selectedMonster.drops}
+                                        <strong>Attrezzatura: </strong>{selectedMonster.drops}
                                     </div>
                                 </div>
                             )}
+
+                            <div className="col-12 mt-2">
+
+                                {selectedMonster.challengeRating === 0.5 ? (<div><strong>Grado di Sfida: </strong>1/2{` (Exp: ${selectedMonster.exp})`}</div>)
+                                    : selectedMonster.challengeRating === 0.25 ? (<div><strong>Grado di Sfida: </strong>1/4{` (Exp: ${selectedMonster.exp})`}</div>)
+                                        : selectedMonster.challengeRating === 0.12 ? (<div><strong>Grado di Sfida: </strong>1/8{` (Exp: ${selectedMonster.exp})`}</div>)
+                                            : (<div><strong>Grado di Sfida: </strong>{selectedMonster.challengeRating}{` (Exp: ${selectedMonster.exp})`} </div>)
+                                }
+
+                            </div>
 
                         </div>
                         <div className="d-flex flex-wrap gap-2 mt-4">
