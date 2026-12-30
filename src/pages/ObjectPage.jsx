@@ -12,6 +12,7 @@ export default function ObjectPage() {
 
     const [searchValue, setSearchValue] = useState()
     const [showDetail, setShowDetail] = useState()
+    const [searchQuery, setSearchQuery] = useState("")
 
     const navigate = useNavigate()
 
@@ -32,6 +33,10 @@ export default function ObjectPage() {
             page: currentPage,
             size: 20
         });
+
+        if (searchQuery.trim() !== "") {
+            params.append("name", searchQuery)
+        }
         api
             .get(`${API_URL}/normal-item?${params.toString()}`)
             .then((response) => {
@@ -84,13 +89,15 @@ export default function ObjectPage() {
                 setError("Impossibile eliminare l'oggetto.");
             });
     }
-
+    useEffect(() => {
+        setCurrentPage(0)
+    }, [searchQuery])
 
     useEffect(() => {
         dataFatch();
         setSelectedItem(null);
         setShowDetail(false);
-    }, [currentPage]);
+    }, [currentPage, searchQuery]);
 
     useEffect(() => {
 
@@ -148,6 +155,7 @@ export default function ObjectPage() {
                         searchValue={searchValue}
                         setSearchValue={setSearchValue}
                         showDetail={showDetail}
+                        onSearch={() => setSearchQuery(searchValue)}
                     />
                     <div className=" row justify-content-between ">
                         <div className={showDetail

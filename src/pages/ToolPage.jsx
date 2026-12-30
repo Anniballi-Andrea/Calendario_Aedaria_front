@@ -12,6 +12,7 @@ export default function ToolPage() {
 
     const [searchValue, setSearchValue] = useState()
     const [showDetail, setShowDetail] = useState()
+    const [searchQuery, setSearchQuery] = useState("")
 
     const navigate = useNavigate()
 
@@ -31,6 +32,10 @@ export default function ToolPage() {
             page: currentPage,
             size: 20
         });
+
+        if (searchQuery.trim() !== "") {
+            params.append("name", searchQuery)
+        }
         api
             .get(`${API_URL}/tool?${params.toString()}`)
             .then((response) => {
@@ -84,12 +89,15 @@ export default function ToolPage() {
             });
     }
 
+    useEffect(() => {
+        setCurrentPage(0)
+    }, [searchQuery])
 
     useEffect(() => {
         dataFatch();
         setSelectedItem(null);
         setShowDetail(false);
-    }, [currentPage]);
+    }, [currentPage, searchQuery]);
 
     useEffect(() => {
 
@@ -100,6 +108,8 @@ export default function ToolPage() {
         FetchItemDetail(selectedItem.id);
 
     }, [selectedItem]);
+
+
 
 
 
@@ -147,6 +157,7 @@ export default function ToolPage() {
                         searchValue={searchValue}
                         setSearchValue={setSearchValue}
                         showDetail={showDetail}
+                        onSearch={() => setSearchQuery(searchValue)}
                     />
                     <div className=" row justify-content-between ">
                         <div className={showDetail
