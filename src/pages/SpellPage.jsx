@@ -76,13 +76,7 @@ export default function SpellPage() {
             });
     }
 
-    useEffect(() => {
-        const timeout = setTimeout(() => {
-            setSearchQuery(searchValue);
-        }, 750);
 
-        return () => clearTimeout(timeout);
-    }, [searchValue]);
     useEffect(() => {
         setCurrentPage(0);
     }, [searchQuery, selectedLevel, selectedClass]);
@@ -226,6 +220,7 @@ export default function SpellPage() {
                         levels={levels}
                         showDetail={showDetail}
                         showFeatureButton={showFeatureButton}
+                        onSearch={() => setSearchQuery(searchValue)}
                     />
 
                     <div className="dropdown w-25">

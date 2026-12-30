@@ -120,11 +120,6 @@ export default function TalentPage() {
 
     }, [selectedTalent]);
 
-    useEffect(() => {
-        const timeout = setTimeout(() => {
-            setSearchQuery(searchValue)
-        }, 750)
-    }, [searchValue])
 
     function deleteTalent(id) {
         api
@@ -206,6 +201,7 @@ export default function TalentPage() {
                         types={talentTypes}
                         selectedType={selectedTalentType}
                         handleTypeChange={handleTalentTypeChange}
+                        onSearch={() => setSearchQuery(searchValue)}
                     />
                     <div className=" row justify-content-between ">
                         <div className={showDetail

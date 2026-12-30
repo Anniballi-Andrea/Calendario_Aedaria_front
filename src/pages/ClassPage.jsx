@@ -20,9 +20,11 @@ export default function ClassPage() {
     const [showDetail, setShowDetail] = useState(false);
     const navigate = useNavigate()
     const [searchValue, setSearchValue] = useState("");
+    const [searchQuery, setSearchQuery] = useState("")
     const [selectedLevel, setSelectedLevel] = useState(null);
     const [showImage, setShowImage] = useState(false);
     const showFeatureButton = true
+
 
     const levels = Array.from(
         { length: 20 },
@@ -93,7 +95,7 @@ export default function ClassPage() {
         .filter((skill) => {
             const matchName = skill.name
                 .toLowerCase()
-                .includes(searchValue.toLowerCase());
+                .includes(searchQuery.toLowerCase());
 
             const matchLevel =
                 selectedLevel === null ||
@@ -158,6 +160,7 @@ export default function ClassPage() {
                         slug={slug}
                         showFeatureButton={showFeatureButton}
                         setShowImage={setShowImage}
+                        onSearch={() => setSearchQuery(searchValue)}
                     />
                     <div className=" row justify-content-between ">
 
